@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9ea"/><stop offset="1" stop-color="#f1f5fb"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#s)"/>
+  <g fill="#b9c6dc"><rect x="40" y="200" width="120" height="240"/><rect x="170" y="140" width="100" height="300"/><rect x="560" y="170" width="110" height="270"/><rect x="680" y="230" width="100" height="210"/></g>
+  <g fill="#e7eef9"><rect x="58" y="225" width="22" height="22"/><rect x="100" y="225" width="22" height="22"/><rect x="58" y="270" width="22" height="22"/><rect x="100" y="270" width="22" height="22"/><rect x="190" y="170" width="22" height="22"/><rect x="230" y="170" width="22" height="22"/><rect x="190" y="220" width="22" height="22"/><rect x="230" y="220" width="22" height="22"/><rect x="580" y="200" width="22" height="22"/><rect x="620" y="200" width="22" height="22"/></g>
+  <rect y="440" width="800" height="160" fill="#2a3345"/><rect y="440" width="800" height="6" fill="#f58220"/>
+  <g fill="#fff" opacity=".8"><rect x="60" y="530" width="120" height="10" rx="5"/><rect x="300" y="530" width="120" height="10" rx="5"/><rect x="540" y="530" width="120" height="10" rx="5"/></g>
+  <g transform="translate(90 200)">
+    <ellipse cx="310" cy="250" rx="320" ry="14" fill="#000" opacity=".3"/>
+    <rect x="0" y="0" width="420" height="220" rx="12" fill="#fff"/>
+    <rect x="0" y="130" width="420" height="30" fill="#f58220"/>
+    <rect x="0" y="160" width="420" height="14" fill="#0b2a63"/>
+    <g transform="translate(130 28)"><rect width="150" height="80" rx="6" fill="#0b2a63" opacity=".08"/><path d="M22 58 L52 22 H98 L128 58Z" fill="#0b2a63"/><rect x="38" y="30" width="72" height="12" rx="3" fill="#f58220"/></g>
+    <path d="M430 60 H540 Q570 60 590 100 L620 150 Q640 160 640 190 V210 Q640 224 625 224 H430Z" fill="#0b2a63"/>
+    <path d="M470 80 H535 Q548 80 556 94 L580 134 H470Z" fill="#8fc2f2"/>
+    <rect x="620" y="170" width="22" height="22" rx="6" fill="#fff0b3"/>
+    <circle cx="90" cy="226" r="40" fill="#10151f"/><circle cx="90" cy="226" r="20" fill="#c9d2e3"/>
+    <circle cx="330" cy="226" r="40" fill="#10151f"/><circle cx="330" cy="226" r="20" fill="#c9d2e3"/>
+    <circle cx="530" cy="226" r="40" fill="#10151f"/><circle cx="530" cy="226" r="20" fill="#c9d2e3"/>
+  </g>
+  <g transform="translate(640 330)"><rect width="110" height="100" fill="#d9a066"/><rect y="38" width="110" height="18" fill="#c18847"/><rect x="46" width="18" height="100" fill="#c18847"/></g>
+</svg>
