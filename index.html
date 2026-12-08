@@ -8,8 +8,10 @@
   <meta property="og:title" content="ส่งไวบริการเดินทาง">
   <meta property="og:description" content="เดินทางสบาย ส่งของไว ถึงที่หมายตรงเวลา">
   <meta property="og:type" content="website">
-  <!-- TODO: เมื่อมีโดเมนจริง ให้เปลี่ยนเป็น URL เต็ม เช่น https://โดเมน/fff.jpg และเพิ่ม og:url / canonical -->
-  <meta property="og:image" content="fff.jpg">
+  <!-- ถ้าย้ายไปใช้โดเมนของตัวเอง ให้แก้ 2 บรรทัดนี้เป็นโดเมนใหม่ -->
+  <meta property="og:url" content="https://kwao30033-rgb.github.io/transport/">
+  <meta property="og:image" content="https://kwao30033-rgb.github.io/transport/hero-1280.jpg">
+  <link rel="canonical" href="https://kwao30033-rgb.github.io/transport/">
   <meta name="theme-color" content="#0b2a63">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -22,9 +24,8 @@
 
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a href="#home" class="logo" aria-label="ส่งไวบริการเดินทาง">
-      <img src="ban.jpg" alt="" width="40" height="40">
-      <span>ส่งไว<small>บริการเดินทาง</small></span>
+    <a href="#home" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
     </a>
     <nav class="menu" id="menu" aria-label="เมนูหลัก">
       <a href="#why">ทำไมต้องเรา</a>
@@ -42,7 +43,7 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="home">
-  <img class="hero__bg" src="ggg.jpg" alt="" fetchpriority="high">
+  <img class="hero__bg" src="hero.jpg" alt="" width="2127" height="739" fetchpriority="high">
   <div class="container hero__inner">
     <div class="hero__text reveal">
       <span class="badge">✔ ให้บริการ 24 ชั่วโมง ทุกวัน</span>
@@ -263,7 +264,7 @@ PRICING-END -->
 
 <footer class="footer">
   <div class="container footer__inner">
-    <a href="#home" class="logo logo--light"><img src="ban.jpg" alt="" width="36" height="36"><span>ส่งไว<small>บริการเดินทาง</small></span></a>
+    <a href="#home" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
     <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
   </div>
 </footer>
