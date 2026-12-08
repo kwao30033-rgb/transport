@@ -6,19 +6,24 @@
   /* ===== ข้อมูลติดต่อ: แก้ที่นี่ที่เดียว ทั้งเว็บจะเปลี่ยนตาม =====
      ช่องไหนเว้นว่าง ปุ่มและข้อความที่เกี่ยวข้องจะถูกซ่อนเอง ใส่เมื่อไรก็แสดงเอง
      phone   : เบอร์โทร เช่น '081-234-5678'
-     lineId  : LINE ID ของร้าน เช่น '@songwai'
-     lineUrl : ลิงก์ LINE OA เช่น 'https://lin.ee/xxxx' (เว้นว่างได้ ระบบจะสร้างจาก lineId ให้)
+     lineId  : LINE ID เช่น '@songwai' (LINE OA) หรือ 'sarika_31' (LINE ส่วนตัว)
+     lineUrl : ลิงก์ LINE เช่น 'https://lin.ee/xxxx' (เว้นว่างได้ ระบบจะสร้างจาก lineId ให้)
      email   : อีเมล
      address : ที่อยู่ */
   var SITE = {
-    phone: '',
-    lineId: '',
+    phone: '082-187-9968',
+    lineId: 'sarika_31',
     lineUrl: '',
     email: '',
     address: ''
   };
 
-  var lineUrl = SITE.lineUrl || (SITE.lineId ? 'https://line.me/R/ti/p/' + encodeURIComponent(SITE.lineId) : '');
+  // LINE OA (ขึ้นต้นด้วย @) ใช้ /R/ti/p/@id ส่วน LINE ส่วนตัวใช้ /ti/p/~id
+  var lineUrl = SITE.lineUrl || (SITE.lineId
+    ? (SITE.lineId.charAt(0) === '@'
+        ? 'https://line.me/R/ti/p/' + encodeURIComponent(SITE.lineId)
+        : 'https://line.me/ti/p/~' + encodeURIComponent(SITE.lineId))
+    : '');
   var has = { phone: !!SITE.phone, line: !!lineUrl, email: !!SITE.email, address: !!SITE.address };
   $$('[data-if]').forEach(function (el) { el.hidden = !has[el.dataset.if]; });
   $$('[data-if-not]').forEach(function (el) { el.hidden = !!has[el.dataset.ifNot]; });
