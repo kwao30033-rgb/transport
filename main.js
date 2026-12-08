@@ -3,6 +3,40 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ===== ข้อมูลติดต่อ: แก้ที่นี่ที่เดียว ทั้งเว็บจะเปลี่ยนตาม =====
+     ช่องไหนเว้นว่าง ปุ่มและข้อความที่เกี่ยวข้องจะถูกซ่อนเอง ใส่เมื่อไรก็แสดงเอง
+     phone   : เบอร์โทร เช่น '081-234-5678'
+     lineId  : LINE ID ของร้าน เช่น '@songwai'
+     lineUrl : ลิงก์ LINE OA เช่น 'https://lin.ee/xxxx' (เว้นว่างได้ ระบบจะสร้างจาก lineId ให้)
+     email   : อีเมล
+     address : ที่อยู่ */
+  var SITE = {
+    phone: '',
+    lineId: '',
+    lineUrl: '',
+    email: '',
+    address: ''
+  };
+
+  var lineUrl = SITE.lineUrl || (SITE.lineId ? 'https://line.me/R/ti/p/' + encodeURIComponent(SITE.lineId) : '');
+  var has = { phone: !!SITE.phone, line: !!lineUrl, email: !!SITE.email, address: !!SITE.address };
+  $$('[data-if]').forEach(function (el) { el.hidden = !has[el.dataset.if]; });
+  $$('[data-if-not]').forEach(function (el) { el.hidden = !!has[el.dataset.ifNot]; });
+
+  if (has.phone) {
+    $$('[data-phone]').forEach(function (a) { a.href = 'tel:' + SITE.phone.replace(/[^\d+]/g, ''); });
+    $$('[data-phone-text]').forEach(function (el) { el.textContent = SITE.phone; });
+  }
+  if (has.line) {
+    $$('[data-line]').forEach(function (a) { a.href = lineUrl; a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-line-text]').forEach(function (el) { el.textContent = SITE.lineId || 'LINE Official'; });
+  }
+  if (has.email) $$('[data-email]').forEach(function (a) { a.href = 'mailto:' + SITE.email; a.textContent = SITE.email; });
+  if (has.address) $$('[data-address]').forEach(function (el) { el.textContent = SITE.address; });
+
+  // ช่องทางติดต่อสำรอง ใช้ในข้อความของฟอร์ม
+  var contactAlt = has.phone ? 'โทร ' + SITE.phone : has.line ? 'ทัก LINE ' + (SITE.lineId || '') : '';
+
   var nav = $('#nav'), menu = $('#menu'), burger = $('#burger'), toTop = $('#toTop');
 
   /* sticky nav + back-to-top */
@@ -42,29 +76,6 @@
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* count-up stats */
-  function countUp(el) {
-    var target = +el.dataset.count, suffix = el.dataset.suffix || '', dur = 1600, start = null;
-    function step(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased).toLocaleString('th-TH') + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = $$('[data-count]');
-  if ('IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (c) { cio.observe(c); });
-  } else {
-    counters.forEach(function (c) { c.textContent = (+c.dataset.count).toLocaleString('th-TH') + (c.dataset.suffix || ''); });
-  }
-
   /* FAQ: open one at a time */
   var faqs = $$('.faq details');
   faqs.forEach(function (d) {
@@ -73,36 +84,89 @@
     });
   });
 
-  /* forms */
-  function validate(form) {
-    var ok = true;
-    $$('input[required],select[required]', form).forEach(function (f) {
-      var label = f.closest('label'), err = $('.err', label), msg = '';
-      var v = f.value.trim();
-      if (!v) msg = 'กรุณากรอกข้อมูล';
-      else if (f.type === 'tel' && !/^0\d{8,9}$/.test(v.replace(/[-\s]/g, ''))) msg = 'เบอร์โทรไม่ถูกต้อง';
-      label.classList.toggle('invalid', !!msg);
-      if (err) err.textContent = msg;
-      if (msg) ok = false;
-    });
-    return ok;
+  /* forms
+     FORM_ENDPOINT: ใส่ URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ดูวิธีใน google-apps-script/SETUP.md
+     ถ้ายังว่าง ฟอร์มจะไม่แกล้งบอกว่าส่งสำเร็จ แต่จะแนะนำให้โทร/LINE แทน */
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQkCzMhpdT3IH3fdWtAWiy1ecFDLoIUVrImiyMIcj5T9mx6dEcrVtJ6kQRikevPfMCoA/exec';
+
+  function setFieldError(f, msg) {
+    var label = f.closest('label'), err = label && $('.err', label);
+    if (!label) return;
+    label.classList.toggle('invalid', !!msg);
+    f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (err) {
+      if (!err.id) err.id = (f.form.id || 'f') + '-' + f.name + '-err';
+      f.setAttribute('aria-describedby', err.id);
+      err.textContent = msg;
+    }
   }
+  function validate(form) {
+    var firstBad = null;
+    $$('input[required],select[required]', form).forEach(function (f) {
+      var msg = '', v = f.value.trim();
+      if (f.type === 'checkbox') { if (!f.checked) msg = 'กรุณาให้ความยินยอมก่อนส่งข้อมูล'; }
+      else if (!v) msg = 'กรุณากรอกข้อมูล';
+      else if (f.type === 'tel' && !/^0\d{8,9}$/.test(v.replace(/[-\s]/g, ''))) msg = 'เบอร์โทรไม่ถูกต้อง';
+      setFieldError(f, msg);
+      if (msg && !firstBad) firstBad = f;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  function showMsg(form, text, kind) {
+    var box = $('.form-ok', form);
+    box.textContent = text;
+    box.className = 'form-ok' + (kind ? ' form-ok--' + kind : '');
+    box.hidden = false;
+  }
+  function localToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
   [$('#quickForm'), $('#bookForm')].forEach(function (form) {
     if (!form) return;
     var dateInput = form.querySelector('input[type="date"]');
-    if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+    if (dateInput) dateInput.min = localToday();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var okMsg = $('.form-ok', form);
-      okMsg.hidden = true;
+      $('.form-ok', form).hidden = true;
       if (!validate(form)) return;
-      // TODO: เชื่อมต่อส่งข้อมูลจริง (เช่น Google Forms / LINE Notify / backend)
-      form.reset();
-      okMsg.hidden = false;
+
+      if (!FORM_ENDPOINT) {
+        showMsg(form, contactAlt
+          ? 'ขณะนี้ระบบรับคำขอออนไลน์ยังไม่เปิดใช้งาน กรุณา' + contactAlt + ' เพื่อจองบริการ'
+          : 'ขออภัย ขณะนี้ระบบรับคำขอออนไลน์ยังไม่เปิดใช้งาน', 'warn');
+        return;
+      }
+      var btn = $('button[type="submit"]', form), label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'กำลังส่ง...';
+      // ส่งแบบ urlencoded เพราะ Google Apps Script อ่าน multipart (FormData ตรงๆ) ไม่ได้
+      var data = new URLSearchParams(new FormData(form));
+      data.append('form', form.id);
+      fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' })
+        .then(function () {
+          form.reset();
+          showMsg(form, '✅ ส่งคำขอเรียบร้อย ทีมงานจะติดต่อกลับโดยเร็วที่สุด');
+        })
+        .catch(function () {
+          showMsg(form, 'ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่' + (contactAlt ? ' หรือ' + contactAlt : ''), 'warn');
+        })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
     });
-    form.addEventListener('input', function (e) {
+    var clear = function (e) {
       var l = e.target.closest('label');
-      if (l && l.classList.contains('invalid')) { l.classList.remove('invalid'); var er = $('.err', l); if (er) er.textContent = ''; }
+      if (l && l.classList.contains('invalid')) setFieldError(e.target, '');
+    };
+    form.addEventListener('input', clear);
+    form.addEventListener('change', clear);
+  });
+
+  /* "สอบถามราคา" on a service card pre-selects that service in the booking form */
+  var bookService = $('#bookForm select[name="service"]');
+  $$('[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (bookService) { bookService.value = a.dataset.service; setFieldError(bookService, ''); }
     });
   });
 

@@ -7,8 +7,11 @@
   <meta name="description" content="ส่งไวบริการเดินทาง บริการรถตู้ รถบัส เหมารถท่องเที่ยว รับส่งสนามบิน และขนส่งพัสดุ ตรงเวลา ปลอดภัย ราคาโปร่งใส บริการ 24 ชั่วโมง">
   <meta property="og:title" content="ส่งไวบริการเดินทาง">
   <meta property="og:description" content="เดินทางสบาย ส่งของไว ถึงที่หมายตรงเวลา">
-  <meta property="og:image" content="hero.svg">
+  <meta property="og:type" content="website">
+  <!-- TODO: เมื่อมีโดเมนจริง ให้เปลี่ยนเป็น URL เต็ม เช่น https://โดเมน/ggg.jpg และเพิ่ม og:url / canonical -->
+  <meta property="og:image" content="ggg.jpg">
   <meta name="theme-color" content="#0b2a63">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,11 +31,10 @@
       <a href="#services">บริการ</a>
       <a href="#steps">ขั้นตอน</a>
       <a href="#gallery">รถของเรา</a>
-      <a href="#reviews">รีวิว</a>
       <a href="#faq">คำถาม</a>
       <a href="#contact" class="menu__cta-m">ติดต่อเรา</a>
     </nav>
-    <a href="tel:0800000000" class="btn btn--accent nav__call">📞 โทร 080-000-0000</a>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
     <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -40,7 +42,7 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="home">
-  <img class="hero__bg" src="fff.png" alt="">
+  <img class="hero__bg" src="ggg.jpg" alt="" fetchpriority="high">
   <div class="container hero__inner">
     <div class="hero__text reveal">
       <span class="badge">✔ ให้บริการ 24 ชั่วโมง ทุกวัน</span>
@@ -50,11 +52,6 @@
         <a href="#contact" class="btn btn--accent btn--lg">จองบริการเลย</a>
         <a href="#services" class="btn btn--ghost btn--lg">ดูบริการทั้งหมด</a>
       </div>
-      <ul class="hero__trust">
-        <li><strong>10+</strong> ปีประสบการณ์</li>
-        <li><strong>50+</strong> คันพร้อมบริการ</li>
-        <li><strong>4.9★</strong> คะแนนลูกค้า</li>
-      </ul>
     </div>
     <form class="quick card reveal" id="quickForm" novalidate>
       <h2>ขอใบเสนอราคาด่วน</h2>
@@ -77,8 +74,10 @@
         </select>
         <span class="err"></span>
       </label>
+      <div class="hp" aria-hidden="true"><label>เว็บไซต์<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required> ยินยอมให้ใช้ชื่อและเบอร์โทรเพื่อติดต่อกลับเรื่องบริการนี้เท่านั้น<span class="err"></span></label>
       <button class="btn btn--accent btn--block" type="submit">ส่งข้อมูล</button>
-      <p class="form-ok" role="status" hidden>✅ ขอบคุณครับ ทีมงานจะติดต่อกลับโดยเร็วที่สุด</p>
+      <p class="form-ok" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -118,33 +117,43 @@
     <div class="grid grid--4">
       <article class="service card reveal">
         <img src="500.jpg" alt="รถตู้รับ-ส่งของส่งไว" loading="lazy">
-        <div class="service__body"><h3>รถตู้ / เหมารถรับ-ส่ง</h3><p>รถตู้ VIP นั่งสบาย สำหรับครอบครัว องค์กร และกลุ่มเพื่อน</p><a href="#contact">สอบถามราคา →</a></div>
+        <div class="service__body"><h3>รถตู้ / เหมารถรับ-ส่ง</h3><p>รถตู้ VIP นั่งสบาย สำหรับครอบครัว องค์กร และกลุ่มเพื่อน</p><a href="#contact" data-service="รถตู้ / เหมารถรับ-ส่ง">สอบถามราคา →</a></div>
       </article>
       <article class="service card reveal">
         <img src="100.jpg" alt="รถบัสท่องเที่ยว" loading="lazy">
-        <div class="service__body"><h3>รถบัสท่องเที่ยว</h3><p>รถบัสปรับอากาศ จุผู้โดยสารได้มาก เหมาะกับทัศนศึกษา สัมมนา ทัวร์</p><a href="#contact">สอบถามราคา →</a></div>
+        <div class="service__body"><h3>รถบัสท่องเที่ยว</h3><p>รถบัสปรับอากาศ จุผู้โดยสารได้มาก เหมาะกับทัศนศึกษา สัมมนา ทัวร์</p><a href="#contact" data-service="รถบัสท่องเที่ยว">สอบถามราคา →</a></div>
       </article>
       <article class="service card reveal">
         <img src="400.jpg" alt="รถขนส่งพัสดุ" loading="lazy">
-        <div class="service__body"><h3>ขนส่งพัสดุ / สินค้า</h3><p>รับ-ส่งสินค้าทั่วประเทศ ติดตามสถานะได้ ดูแลสินค้าอย่างระมัดระวัง</p><a href="#contact">สอบถามราคา →</a></div>
+        <div class="service__body"><h3>ขนส่งพัสดุ / สินค้า</h3><p>รับ-ส่งสินค้าทั่วประเทศ <span data-if="line" hidden>แจ้งสถานะพัสดุทาง LINE</span><span data-if-not="line">แจ้งสถานะพัสดุให้ทราบ</span> ดูแลสินค้าอย่างระมัดระวัง</p><a href="#contact" data-service="ขนส่งพัสดุ / สินค้า">สอบถามราคา →</a></div>
       </article>
       <article class="service card reveal">
         <img src="200.jpg" alt="รับส่งสนามบิน" loading="lazy">
-        <div class="service__body"><h3>รับ-ส่งสนามบิน</h3><p>เช็กเที่ยวบินให้ ไม่ต้องกังวลดีเลย์ รับถึงประตู ส่งถึงเทอร์มินัล</p><a href="#contact">สอบถามราคา →</a></div>
+        <div class="service__body"><h3>รับ-ส่งสนามบิน</h3><p>เช็กเที่ยวบินให้ ไม่ต้องกังวลดีเลย์ รับถึงประตู ส่งถึงเทอร์มินัล</p><a href="#contact" data-service="รับ-ส่งสนามบิน">สอบถามราคา →</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="container stats__grid">
-    <div class="reveal"><strong data-count="25000" data-suffix="+">0</strong><span>ลูกค้าที่ไว้วางใจ</span></div>
-    <div class="reveal"><strong data-count="80000" data-suffix="+">0</strong><span>เที่ยวที่วิ่งสำเร็จ</span></div>
-    <div class="reveal"><strong data-count="10" data-suffix=" ปี">0</strong><span>ประสบการณ์</span></div>
-    <div class="reveal"><strong data-count="98" data-suffix="%">0</strong><span>ความพึงพอใจ</span></div>
+<!-- PRICING + AREA: ยังปิดไว้ ใส่ราคาและพื้นที่จริงแล้วลบบรรทัด "PRICING-START" และ "PRICING-END" ออก
+PRICING-START
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">ราคาเริ่มต้น</span>
+      <h2>ราคาชัดเจน ไม่มีค่าใช้จ่ายแอบแฝง</h2>
+      <p>ราคาจริงขึ้นกับระยะทาง วันเวลา และจำนวนผู้โดยสาร ขอใบเสนอราคาได้ฟรี</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="price card reveal"><h3>รถตู้ / เหมารถ</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/วัน</p><p class="muted">รวมคนขับ น้ำมัน ___</p></article>
+      <article class="price card reveal"><h3>รถบัสท่องเที่ยว</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/วัน</p><p class="muted">___</p></article>
+      <article class="price card reveal"><h3>ขนส่งพัสดุ</h3><p class="price__num">เริ่มต้น <b>XXX</b> บาท</p><p class="muted">___</p></article>
+      <article class="price card reveal"><h3>รับ-ส่งสนามบิน</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/เที่ยว</p><p class="muted">___</p></article>
+    </div>
+    <p class="area reveal"><b>พื้นที่ให้บริการ:</b> ___ (เช่น กรุงเทพฯ ปริมณฑล และทั่วประเทศ)</p>
   </div>
 </section>
+PRICING-END -->
 
 <!-- STEPS -->
 <section class="section" id="steps">
@@ -154,7 +163,7 @@
       <h2>จองง่ายใน 4 ขั้นตอน</h2>
     </div>
     <ol class="steps">
-      <li class="reveal"><span>1</span><h3>แจ้งความต้องการ</h3><p>โทร / LINE / กรอกฟอร์ม บอกวัน เวลา จุดรับ-ส่ง</p></li>
+      <li class="reveal"><span>1</span><h3>แจ้งความต้องการ</h3><p><span data-if="phone" hidden>โทร / </span><span data-if="line" hidden>LINE / </span>กรอกฟอร์ม บอกวัน เวลา จุดรับ-ส่ง</p></li>
       <li class="reveal"><span>2</span><h3>รับใบเสนอราคา</h3><p>ได้ราคาชัดเจนพร้อมรายละเอียดรถ ภายใน 15 นาที</p></li>
       <li class="reveal"><span>3</span><h3>ยืนยันการจอง</h3><p>ตกลงและยืนยัน เราจัดรถและคนขับให้ทันที</p></li>
       <li class="reveal"><span>4</span><h3>เดินทางสบาย</h3><p>รถมารับตรงเวลา ถึงที่หมายอย่างปลอดภัย</p></li>
@@ -179,33 +188,19 @@
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="section" id="reviews">
-  <div class="container">
-    <div class="head reveal">
-      <span class="eyebrow">เสียงจากลูกค้า</span>
-      <h2>ลูกค้าพูดถึงเราว่าอย่างไร</h2>
-    </div>
-    <div class="grid grid--3">
-      <blockquote class="review card reveal"><div class="stars">★★★★★</div><p>“คนขับสุภาพ ขับนิ่ม มารับตรงเวลามาก ใช้บริการพาครอบครัวไปเที่ยวทุกปี”</p><footer><b>ค</b><div>คุณคมสัน<small>เหมารถตู้ท่องเที่ยว</small></div></footer></blockquote>
-      <blockquote class="review card reveal"><div class="stars">★★★★★</div><p>“ส่งสินค้าให้ลูกค้าต่างจังหวัดทุกสัปดาห์ ของไม่เคยเสียหาย ติดตามสถานะได้ตลอด”</p><footer><b>ส</b><div>คุณสุดารัตน์<small>เจ้าของร้านออนไลน์</small></div></footer></blockquote>
-      <blockquote class="review card reveal"><div class="stars">★★★★★</div><p>“บริษัทใช้รถบัสพาพนักงานไปสัมมนา รถใหม่ สะอาด ราคาโปร่งใส จะใช้บริการอีกแน่นอน”</p><footer><b>ว</b><div>คุณวิชัย<small>ฝ่ายบุคคล บริษัทเอกชน</small></div></footer></blockquote>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="container container--narrow">
     <div class="head reveal">
       <span class="eyebrow">คำถามที่พบบ่อย</span>
       <h2>มีข้อสงสัย? เรามีคำตอบ</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>จองล่วงหน้ากี่วัน?</summary><p>แนะนำจองล่วงหน้าอย่างน้อย 1-3 วัน ช่วงเทศกาลควรจองล่วงหน้า 1-2 สัปดาห์ แต่หากเป็นงานด่วนสามารถโทรสอบถามได้ตลอด 24 ชั่วโมง</p></details>
+      <details class="reveal"><summary>จองล่วงหน้ากี่วัน?</summary><p>แนะนำจองล่วงหน้าอย่างน้อย 1-3 วัน ช่วงเทศกาลควรจองล่วงหน้า 1-2 สัปดาห์<span data-if="phone" hidden> แต่หากเป็นงานด่วนสามารถโทรสอบถามได้ตลอด 24 ชั่วโมง</span></p></details>
       <details class="reveal"><summary>คิดราคาอย่างไร?</summary><p>คิดตามระยะทาง ประเภทรถ และระยะเวลาใช้งาน แจ้งราคาชัดเจนก่อนออกเดินทาง ไม่มีค่าใช้จ่ายแอบแฝง</p></details>
-      <details class="reveal"><summary>รถมีประกันหรือไม่?</summary><p>รถทุกคันมีประกันภัยชั้น 1 และประกันผู้โดยสาร คนขับมีใบอนุญาตประกอบอาชีพถูกต้อง</p></details>
-      <details class="reveal"><summary>รับขนส่งพัสดุไปต่างจังหวัดไหม?</summary><p>รับครับ ครอบคลุมทั่วประเทศ ติดตามสถานะพัสดุได้ และมีบริการประกันสินค้าเพิ่มเติม</p></details>
+      <!-- TODO: ใส่ประเภทประกันที่มีจริง เช่น "ประกันภัยชั้น 1 และประกันผู้โดยสาร" -->
+      <details class="reveal"><summary>รถมีประกันหรือไม่?</summary><p>รถทุกคันมี พ.ร.บ. และประกันภัยรถยนต์ สอบถามรายละเอียดความคุ้มครองกับทีมงานได้ก่อนจอง</p></details>
+      <details class="reveal"><summary>รับขนส่งพัสดุไปต่างจังหวัดไหม?</summary><p>รับครับ ครอบคลุมทั่วประเทศ <span data-if="line" hidden>ติดตามสถานะพัสดุได้ทาง LINE <a class="faq__link" href="#" data-line data-line-text></a> แจ้งชื่อผู้ส่งหรือเบอร์โทร ทีมงานจะแจ้งสถานะให้ทันที</span><span data-if-not="line">ทีมงานจะแจ้งสถานะพัสดุให้ทราบทางเบอร์โทรที่ให้ไว้</span></p></details>
       <details class="reveal"><summary>ชำระเงินได้ช่องทางไหนบ้าง?</summary><p>รับโอนเงินผ่านบัญชีธนาคาร พร้อมเพย์ และเงินสด สามารถออกใบเสร็จ/ใบกำกับภาษีให้องค์กรได้</p></details>
     </div>
   </div>
@@ -217,13 +212,13 @@
     <div class="contact__info reveal">
       <span class="eyebrow eyebrow--light">ติดต่อ / จองบริการ</span>
       <h2>พร้อมออกเดินทางกับเราหรือยัง?</h2>
-      <p>กรอกแบบฟอร์มหรือโทรหาเราได้เลย ทีมงานพร้อมดูแลตลอด 24 ชั่วโมง</p>
+      <p>กรอกแบบฟอร์ม<span data-if="phone" hidden>หรือโทรหาเรา</span>ได้เลย ทีมงานพร้อมดูแลตลอด 24 ชั่วโมง</p>
       <ul class="info">
-        <!-- TODO: แก้ข้อมูลติดต่อเป็นของจริง -->
-        <li>📞 <a href="tel:0800000000">080-000-0000</a></li>
-        <li>💬 LINE: <a href="#" >@songwai</a></li>
-        <li>✉️ <a href="mailto:contact@songwai.example">contact@songwai.example</a></li>
-        <li>📍 123 ถนนตัวอย่าง แขวง/ตำบล เขต/อำเภอ จังหวัด 10000</li>
+        <!-- ข้อมูลติดต่อแก้ที่ SITE ตอนต้นไฟล์ main.js ที่เดียว -->
+        <li data-if="phone" hidden>📞 <a href="#" data-phone data-phone-text></a></li>
+        <li data-if="line" hidden>💬 LINE: <a href="#" data-line data-line-text></a></li>
+        <li data-if="email" hidden>✉️ <a href="#" data-email></a></li>
+        <li data-if="address" hidden>📍 <span data-address></span></li>
         <li>🕒 เปิดให้บริการ 24 ชั่วโมง ทุกวัน</li>
       </ul>
     </div>
@@ -246,9 +241,21 @@
         <label>จุดรับ<input type="text" name="from" required><span class="err"></span></label>
         <label>จุดหมาย<input type="text" name="to" required><span class="err"></span></label>
       </div>
-      <label>รายละเอียดเพิ่มเติม<textarea name="note" rows="3" placeholder="จำนวนผู้โดยสาร / ขนาดสินค้า ฯลฯ"></textarea></label>
+      <div class="row row--3">
+        <label>เวลารับ<input type="time" name="time"></label>
+        <label>จำนวนผู้โดยสาร<input type="number" name="pax" min="1" max="60" inputmode="numeric" placeholder="เช่น 8"></label>
+        <label>เที่ยว
+          <select name="trip">
+            <option>เที่ยวเดียว</option>
+            <option>ไป-กลับ</option>
+          </select>
+        </label>
+      </div>
+      <label>รายละเอียดเพิ่มเติม<textarea name="note" rows="3" placeholder="ขนาด/น้ำหนักสินค้า เที่ยวบิน จุดแวะ ฯลฯ"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>เว็บไซต์<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required> ยินยอมให้ใช้ข้อมูลที่กรอกเพื่อติดต่อกลับและจัดบริการนี้เท่านั้น<span class="err"></span></label>
       <button class="btn btn--accent btn--block" type="submit">ส่งคำขอจอง</button>
-      <p class="form-ok" role="status" hidden>✅ ส่งคำขอเรียบร้อย ทีมงานจะติดต่อกลับโดยเร็วที่สุด</p>
+      <p class="form-ok" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -262,8 +269,8 @@
 </footer>
 
 <div class="float">
-  <a href="tel:0800000000" class="float__btn float__btn--call" aria-label="โทรหาเรา">📞</a>
-  <a href="#" class="float__btn float__btn--line" aria-label="LINE">💬</a>
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
 </div>
 <button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
 
