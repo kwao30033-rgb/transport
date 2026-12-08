@@ -154,6 +154,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .booking{padding:30px;color:var(--text)}
 .booking h3{margin-bottom:16px;font-size:1.3rem}
 
+/* pay page */
+.pay{min-height:calc(100vh - 80px);padding:130px 0 80px}
+.pay h1{color:#fff;font-size:clamp(1.8rem,3.4vw,2.5rem);margin:8px 0 12px}
+.pay__steps{list-style:none;counter-reset:s;display:grid;gap:16px;margin-top:8px}
+.pay__steps li{counter-increment:s;position:relative;padding-left:46px;opacity:.95}
+.pay__steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:600}
+.pay__steps a{color:var(--accent-2);font-weight:600}
+.pay__steps a:hover{text-decoration:underline}
+.pay .pay__title{color:var(--navy);font-size:1.3rem;margin:0 0 16px}
+.pay__result{text-align:center;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.pay__qr{width:100%;max-width:300px;height:auto;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px}
+.pay__warn{margin:12px 0 16px;padding:10px 12px;background:#fff4e5;color:#8a4b00;border-radius:10px;font-size:.88rem}
+.pay__actions{display:grid;gap:10px}
+.btn--ghost-dark{border-color:var(--line);color:var(--navy);background:#fff}
+.btn--ghost-dark:hover{border-color:var(--navy)}
+.menu a[aria-current="page"]::after{width:100%}
+
 /* footer */
 .footer{background:#050f26;color:#b9c3d8;padding:26px 0;font-size:.9rem}
 .footer__inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}

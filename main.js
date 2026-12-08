@@ -9,14 +9,17 @@
      lineId  : LINE ID เช่น '@songwai' (LINE OA) หรือ 'sarika_31' (LINE ส่วนตัว)
      lineUrl : ลิงก์ LINE เช่น 'https://lin.ee/xxxx' (เว้นว่างได้ ระบบจะสร้างจาก lineId ให้)
      email   : อีเมล
-     address : ที่อยู่ */
+     address : ที่อยู่
+     promptpay : เบอร์มือถือที่ผูกพร้อมเพย์ ใช้สร้าง QR ในหน้า pay.html (เว้นว่าง = ปิดหน้าชำระเงิน) */
   var SITE = {
     phone: '082-187-9968',
     lineId: 'sarika_31',
     lineUrl: '',
     email: '',
-    address: ''
+    address: '',
+    promptpay: '0821879968'
   };
+  window.SONGWAI_SITE = SITE; // ให้ pay.js อ่านเบอร์พร้อมเพย์
 
   // LINE OA (ขึ้นต้นด้วย @) ใช้ /R/ti/p/@id ส่วน LINE ส่วนตัวใช้ /ti/p/~id
   var lineUrl = SITE.lineUrl || (SITE.lineId

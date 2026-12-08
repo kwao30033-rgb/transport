@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ชำระเงิน | ส่งไวบริการเดินทาง</title>
+  <meta name="description" content="ชำระค่าบริการส่งไวบริการเดินทางผ่าน QR พร้อมเพย์ ใส่ยอดที่ทีมงานแจ้ง สแกนจ่ายได้ทุกธนาคาร">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2a63">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="./" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="./#why">ทำไมต้องเรา</a>
+      <a href="./#services">บริการ</a>
+      <a href="./#steps">ขั้นตอน</a>
+      <a href="./#gallery">รถของเรา</a>
+      <a href="./#faq">คำถาม</a>
+      <a href="pay.html" aria-current="page">ชำระเงิน</a>
+      <a href="./#contact" class="menu__cta-m">ติดต่อเรา</a>
+    </nav>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="contact pay" id="pay">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <span class="eyebrow eyebrow--light">ชำระเงิน</span>
+      <h1>จ่ายค่าบริการผ่าน QR พร้อมเพย์</h1>
+      <p>สแกนจ่ายได้ทุกแอปธนาคาร ไม่มีค่าธรรมเนียม</p>
+      <ol class="pay__steps">
+        <li><b>ใส่ยอดเงิน</b> ตามที่ทีมงานแจ้งในใบเสนอราคา</li>
+        <li><b>สแกน QR</b> ด้วยแอปธนาคาร ถ้าเปิดหน้านี้บนมือถือ ให้กด "บันทึกรูป QR" แล้วเลือกรูปจากแกลเลอรีในแอปธนาคาร</li>
+        <li><b>ส่งสลิป</b><span data-if="line" hidden>ทาง LINE <a href="#" data-line data-line-text></a></span> พร้อมชื่อผู้จอง ทีมงานจะยืนยันการจองให้</li>
+      </ol>
+    </div>
+
+    <div class="card booking">
+      <form id="payForm" novalidate>
+        <h2 class="pay__title">สร้าง QR สำหรับชำระเงิน</h2>
+        <label>ยอดเงิน (บาท)<input type="text" name="amount" inputmode="decimal" autocomplete="off" placeholder="เช่น 1500" required><span class="err"></span></label>
+        <label>ชื่อผู้จอง / เลขอ้างอิง <span class="muted">(ไม่บังคับ)</span><input type="text" name="ref" maxlength="40" autocomplete="off"></label>
+        <button class="btn btn--accent btn--block" type="submit">สร้าง QR</button>
+      </form>
+
+      <div id="payResult" class="pay__result" hidden>
+        <img id="qrImg" class="pay__qr" alt="" width="330" height="406">
+        <p class="pay__warn">ก่อนกดยืนยันในแอปธนาคาร ตรวจยอดเงินให้ตรงกับที่ทีมงานแจ้ง</p>
+        <div class="pay__actions">
+          <a id="qrSave" class="btn btn--ghost-dark btn--block" href="#" download>⬇ บันทึกรูป QR</a>
+          <a href="#" class="btn btn--accent btn--block" data-line data-if="line" hidden>💬 ส่งสลิปทาง LINE</a>
+          <a href="#" class="btn btn--ghost-dark btn--block" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+        </div>
+      </div>
+
+      <p id="payUnavailable" class="form-ok form-ok--warn" hidden>ขณะนี้ยังไม่เปิดชำระเงินออนไลน์ กรุณาติดต่อทีมงานเพื่อสอบถามช่องทางชำระเงิน</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="./" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
+</div>
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="pay.js"></script>
+</body>
+</html>
