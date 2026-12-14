@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สรุปคำขอจอง | ส่งไวบริการเดินทาง</title>
+  <meta name="description" content="สรุปคำขอจองบริการของคุณ">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2a63">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav nav--solid" id="nav">
+  <div class="container nav__inner">
+    <a href="./" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="./#why">ทำไมต้องเรา</a>
+      <a href="./#services">บริการ</a>
+      <a href="./#steps">ขั้นตอน</a>
+      <a href="./#gallery">รถของเรา</a>
+      <a href="./#faq">คำถาม</a>
+      <a href="pay.html" >ชำระเงิน</a>
+      <a href="./#contact" class="menu__cta-m">ติดต่อเรา</a>
+      <a href="account.html" class="menu__account" data-account-link>เข้าสู่ระบบ</a>
+    </nav>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="section order" id="order">
+  <div class="container container--narrow">
+    <div id="orderEmpty" hidden class="card profile__card">
+      <h1 class="order__h">ไม่พบข้อมูลคำขอ</h1>
+      <p class="muted">หน้านี้แสดงสรุปหลังส่งคำขอจองเท่านั้น หากเพิ่งส่งคำขอแล้วเห็นหน้านี้ กรุณาติดต่อทีมงาน</p>
+      <p><a class="btn btn--accent" href="./#contact">ไปที่ฟอร์มจองบริการ</a></p>
+    </div>
+
+    <div id="orderBody" hidden>
+      <div class="order__ok">
+        <div class="order__tick" aria-hidden="true">✓</div>
+        <h1 class="order__h">ส่งคำขอเรียบร้อยแล้ว</h1>
+        <p class="muted">ทีมงานจะติดต่อกลับทางเบอร์โทรที่ให้ไว้ภายใน 15 นาที เพื่อแจ้งราคาและยืนยันการจอง</p>
+        <p class="order__ref">เลขที่คำขอ <b id="oRef"></b> <button type="button" class="btn btn--ghost-dark order__copy" id="copyRef">คัดลอก</button></p>
+      </div>
+
+      <div class="card profile__card" id="printArea">
+        <h2>สรุปคำขอ</h2>
+        <dl class="sum" id="oList"></dl>
+        <p class="muted order__note">สถานะ: <b>รอทีมงานติดต่อกลับ</b> · ราคาจะแจ้งโดยทีมงาน ยังไม่มีการเรียกเก็บเงินจากการส่งคำขอนี้</p>
+      </div>
+
+      <div class="card profile__card">
+        <h2>ขั้นตอนต่อไป</h2>
+        <ol class="pay__steps order__steps">
+          <li><b>รอทีมงานโทรกลับ</b> เพื่อแจ้งราคาและรายละเอียดรถ <span data-if="phone" hidden>หากต้องการด่วน โทร <a href="#" data-phone data-phone-text></a></span></li>
+          <li><b>ยืนยันการจอง</b> เมื่อตกลงราคาแล้ว ทีมงานจัดรถและคนขับให้</li>
+          <li><b>ชำระเงิน</b> ผ่าน <a href="pay.html" id="payLink">QR พร้อมเพย์</a> ตามยอดที่ทีมงานแจ้ง แล้วส่งสลิป<span data-if="line" hidden>ทาง LINE <a href="#" data-line data-line-text></a></span></li>
+        </ol>
+        <div class="order__actions">
+          <button type="button" class="btn btn--ghost-dark" id="printBtn">🖨 พิมพ์ / บันทึกเป็น PDF</button>
+          <a class="btn btn--accent" href="./">กลับหน้าแรก</a>
+        </div>
+      </div>
+
+      <div class="card profile__card" id="memberBox" hidden></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="./" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
+</div>
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="order.js"></script>
+</body>
+</html>

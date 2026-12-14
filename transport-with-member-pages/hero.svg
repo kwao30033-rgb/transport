@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1f4a"/><stop offset=".55" stop-color="#2d5fa8"/><stop offset="1" stop-color="#ffb066"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3345"/><stop offset="1" stop-color="#151b27"/></linearGradient>
+    <linearGradient id="van" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f2"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1200" cy="470" r="120" fill="#ffd27a" opacity=".9"/>
+  <circle cx="1200" cy="470" r="190" fill="#ffd27a" opacity=".18"/>
+  <g fill="#fff" opacity=".35"><ellipse cx="300" cy="170" rx="140" ry="28"/><ellipse cx="420" cy="150" rx="90" ry="24"/><ellipse cx="1000" cy="230" rx="160" ry="30"/><ellipse cx="1130" cy="205" rx="90" ry="22"/></g>
+  <path d="M0 560 L180 400 L340 520 L520 360 L740 540 L930 400 L1140 540 L1340 390 L1600 560 V640 H0Z" fill="#1b3a73" opacity=".85"/>
+  <path d="M0 610 L220 500 L420 600 L650 480 L880 610 L1100 510 L1350 610 L1600 520 V660 H0Z" fill="#12294f"/>
+  <g fill="#0c1c38"><rect x="60" y="560" width="14" height="90"/><circle cx="67" cy="548" r="38"/><rect x="1480" y="570" width="14" height="80"/><circle cx="1487" cy="556" r="34"/><rect x="1360" y="590" width="12" height="60"/><circle cx="1366" cy="580" r="28"/></g>
+  <rect y="640" width="1600" height="260" fill="url(#road)"/>
+  <rect y="640" width="1600" height="8" fill="#ffb066" opacity=".6"/>
+  <g fill="#ffd27a"><rect x="40" y="770" width="150" height="14" rx="7"/><rect x="330" y="770" width="150" height="14" rx="7"/><rect x="620" y="770" width="150" height="14" rx="7"/><rect x="910" y="770" width="150" height="14" rx="7"/><rect x="1200" y="770" width="150" height="14" rx="7"/><rect x="1490" y="770" width="150" height="14" rx="7"/></g>
+  <!-- van -->
+  <g transform="translate(560 470)">
+    <ellipse cx="260" cy="268" rx="270" ry="22" fill="#000" opacity=".35"/>
+    <path d="M10 210 V70 Q10 40 42 40 H330 Q372 40 400 82 L470 150 Q500 165 505 200 V230 Q505 252 480 252 H35 Q10 252 10 230Z" fill="url(#van)"/>
+    <path d="M10 175 H505 V200 H10Z" fill="#f58220"/>
+    <path d="M10 200 H505 V218 H10Z" fill="#0b2a63"/>
+    <path d="M340 62 H378 Q392 62 402 76 L448 138 H340Z" fill="#7fb4ea"/>
+    <rect x="40" y="62" width="120" height="76" rx="8" fill="#7fb4ea"/><rect x="176" y="62" width="120" height="76" rx="8" fill="#7fb4ea"/>
+    <path d="M40 62 H160 L120 138 H40Z" fill="#fff" opacity=".25"/>
+    <text x="40" y="170" font-family="Prompt,sans-serif" font-weight="700" font-size="34" fill="#0b2a63" transform="translate(0 0)" opacity="0">ส่งไว</text>
+    <rect x="488" y="168" width="22" height="26" rx="6" fill="#fff6c9"/>
+    <path d="M488 168 L690 120 L690 240Z" fill="#fff6c9" opacity=".18"/>
+    <g><circle cx="130" cy="252" r="48" fill="#10151f"/><circle cx="130" cy="252" r="26" fill="#c9d2e3"/><circle cx="130" cy="252" r="9" fill="#10151f"/>
+       <circle cx="395" cy="252" r="48" fill="#10151f"/><circle cx="395" cy="252" r="26" fill="#c9d2e3"/><circle cx="395" cy="252" r="9" fill="#10151f"/></g>
+  </g>
+</svg>

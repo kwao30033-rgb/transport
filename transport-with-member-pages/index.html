@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ส่งไวบริการเดินทาง | รถรับ-ส่ง เหมารถ ขนส่งพัสดุ ตรงเวลา ปลอดภัย</title>
+  <meta name="description" content="ส่งไวบริการเดินทาง บริการรถตู้ รถบัส เหมารถท่องเที่ยว รับส่งสนามบิน และขนส่งพัสดุ ตรงเวลา ปลอดภัย ราคาโปร่งใส บริการ 24 ชั่วโมง">
+  <meta property="og:title" content="ส่งไวบริการเดินทาง">
+  <meta property="og:description" content="เดินทางสบาย ส่งของไว ถึงที่หมายตรงเวลา">
+  <meta property="og:type" content="website">
+  <!-- ถ้าย้ายไปใช้โดเมนของตัวเอง ให้แก้ 2 บรรทัดนี้เป็นโดเมนใหม่ -->
+  <meta property="og:url" content="https://kwao30033-rgb.github.io/transport/">
+  <meta property="og:image" content="https://kwao30033-rgb.github.io/transport/hero-1280.jpg">
+  <link rel="canonical" href="https://kwao30033-rgb.github.io/transport/">
+  <meta name="theme-color" content="#0b2a63">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#home" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="#why">ทำไมต้องเรา</a>
+      <a href="#services">บริการ</a>
+      <a href="#steps">ขั้นตอน</a>
+      <a href="#gallery">รถของเรา</a>
+      <a href="#faq">คำถาม</a>
+      <a href="pay.html">ชำระเงิน</a>
+      <a href="#contact" class="menu__cta-m">ติดต่อเรา</a>
+      <a href="account.html" class="menu__account" data-account-link>เข้าสู่ระบบ</a>
+    </nav>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <img class="hero__bg" src="hero.jpg" alt="" width="2127" height="739" fetchpriority="high">
+  <div class="container hero__inner">
+    <div class="hero__text reveal">
+      <span class="badge">✔ ให้บริการ 24 ชั่วโมง ทุกวัน</span>
+      <h1>เดินทางสบาย ส่งของไว<br><em>ถึงที่หมายตรงเวลา</em></h1>
+      <p>บริการรถตู้ รถบัส เหมารถท่องเที่ยว รับ-ส่งสนามบิน และขนส่งพัสดุ โดยทีมคนขับมืออาชีพ รถใหม่ สะอาด ประกันครบ</p>
+      <div class="hero__btns">
+        <a href="#contact" class="btn btn--accent btn--lg">จองบริการเลย</a>
+        <a href="#services" class="btn btn--ghost btn--lg">ดูบริการทั้งหมด</a>
+      </div>
+    </div>
+    <form class="quick card reveal" id="quickForm" novalidate>
+      <h2>ขอใบเสนอราคาด่วน</h2>
+      <p class="muted">ตอบกลับภายใน 15 นาที</p>
+      <label>ชื่อ
+        <input type="text" name="name" placeholder="ชื่อ-นามสกุล" required>
+        <span class="err"></span>
+      </label>
+      <label>เบอร์โทร
+        <input type="tel" name="phone" placeholder="08x-xxx-xxxx" required inputmode="numeric">
+        <span class="err"></span>
+      </label>
+      <label>บริการที่สนใจ
+        <select name="service" required>
+          <option value="">-- เลือกบริการ --</option>
+          <option>รถตู้ / เหมารถรับ-ส่ง</option>
+          <option>รถบัสท่องเที่ยว</option>
+          <option>ขนส่งพัสดุ / สินค้า</option>
+          <option>รับ-ส่งสนามบิน</option>
+        </select>
+        <span class="err"></span>
+      </label>
+      <div class="hp" aria-hidden="true"><label>เว็บไซต์<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required> ยินยอมให้ใช้ชื่อและเบอร์โทรเพื่อติดต่อกลับเรื่องบริการนี้เท่านั้น<span class="err"></span></label>
+      <button class="btn btn--accent btn--block" type="submit">ส่งข้อมูล</button>
+      <p class="form-ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">ทำไมต้องส่งไว</span>
+      <h2>มั่นใจได้ทุกเที่ยว ทุกการเดินทาง</h2>
+      <p>เราดูแลทุกรายละเอียด เพื่อให้คุณและสิ่งของของคุณถึงที่หมายอย่างปลอดภัย</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="feature card reveal">
+        <div class="ico">⏱️</div><h3>ตรงเวลา</h3><p>วางแผนเส้นทางและเวลาอย่างแม่นยำ แจ้งสถานะการเดินทางตลอดเที่ยว</p>
+      </article>
+      <article class="feature card reveal">
+        <div class="ico">🛡️</div><h3>ปลอดภัย</h3><p>คนขับมีใบอนุญาตและผ่านการอบรม รถตรวจสภาพสม่ำเสมอ ประกันภัยครบ</p>
+      </article>
+      <article class="feature card reveal">
+        <div class="ico">💰</div><h3>ราคาโปร่งใส</h3><p>แจ้งราคาชัดเจนก่อนเดินทาง ไม่มีค่าใช้จ่ายแอบแฝง คุ้มค่าทุกบาท</p>
+      </article>
+      <article class="feature card reveal">
+        <div class="ico">📞</div><h3>บริการ 24 ชม.</h3><p>ทีมงานพร้อมรับสายและจัดรถให้ทุกวัน ทั้งงานด่วนและงานล่วงหน้า</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">บริการของเรา</span>
+      <h2>ครบทุกการเดินทางและการขนส่ง</h2>
+    </div>
+    <div class="grid grid--4">
+      <article class="service card reveal">
+        <img src="500.jpg" alt="รถตู้รับ-ส่งของส่งไว" loading="lazy">
+        <div class="service__body"><h3>รถตู้ / เหมารถรับ-ส่ง</h3><p>รถตู้ VIP นั่งสบาย สำหรับครอบครัว องค์กร และกลุ่มเพื่อน</p><a href="#contact" data-service="รถตู้ / เหมารถรับ-ส่ง">สอบถามราคา →</a></div>
+      </article>
+      <article class="service card reveal">
+        <img src="100.jpg" alt="รถบัสท่องเที่ยว" loading="lazy">
+        <div class="service__body"><h3>รถบัสท่องเที่ยว</h3><p>รถบัสปรับอากาศ จุผู้โดยสารได้มาก เหมาะกับทัศนศึกษา สัมมนา ทัวร์</p><a href="#contact" data-service="รถบัสท่องเที่ยว">สอบถามราคา →</a></div>
+      </article>
+      <article class="service card reveal">
+        <img src="400.jpg" alt="รถขนส่งพัสดุ" loading="lazy">
+        <div class="service__body"><h3>ขนส่งพัสดุ / สินค้า</h3><p>รับ-ส่งสินค้าทั่วประเทศ <span data-if="line" hidden>แจ้งสถานะพัสดุทาง LINE</span><span data-if-not="line">แจ้งสถานะพัสดุให้ทราบ</span> ดูแลสินค้าอย่างระมัดระวัง</p><a href="#contact" data-service="ขนส่งพัสดุ / สินค้า">สอบถามราคา →</a></div>
+      </article>
+      <article class="service card reveal">
+        <img src="200.jpg" alt="รับส่งสนามบิน" loading="lazy">
+        <div class="service__body"><h3>รับ-ส่งสนามบิน</h3><p>เช็กเที่ยวบินให้ ไม่ต้องกังวลดีเลย์ รับถึงประตู ส่งถึงเทอร์มินัล</p><a href="#contact" data-service="รับ-ส่งสนามบิน">สอบถามราคา →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING + AREA: ยังปิดไว้ ใส่ราคาและพื้นที่จริงแล้วลบบรรทัด "PRICING-START" และ "PRICING-END" ออก
+PRICING-START
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">ราคาเริ่มต้น</span>
+      <h2>ราคาชัดเจน ไม่มีค่าใช้จ่ายแอบแฝง</h2>
+      <p>ราคาจริงขึ้นกับระยะทาง วันเวลา และจำนวนผู้โดยสาร ขอใบเสนอราคาได้ฟรี</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="price card reveal"><h3>รถตู้ / เหมารถ</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/วัน</p><p class="muted">รวมคนขับ น้ำมัน ___</p></article>
+      <article class="price card reveal"><h3>รถบัสท่องเที่ยว</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/วัน</p><p class="muted">___</p></article>
+      <article class="price card reveal"><h3>ขนส่งพัสดุ</h3><p class="price__num">เริ่มต้น <b>XXX</b> บาท</p><p class="muted">___</p></article>
+      <article class="price card reveal"><h3>รับ-ส่งสนามบิน</h3><p class="price__num">เริ่มต้น <b>X,XXX</b> บาท/เที่ยว</p><p class="muted">___</p></article>
+    </div>
+    <p class="area reveal"><b>พื้นที่ให้บริการ:</b> ___ (เช่น กรุงเทพฯ ปริมณฑล และทั่วประเทศ)</p>
+  </div>
+</section>
+PRICING-END -->
+
+<!-- STEPS -->
+<section class="section" id="steps">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">ขั้นตอนใช้บริการ</span>
+      <h2>จองง่ายใน 4 ขั้นตอน</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h3>แจ้งความต้องการ</h3><p><span data-if="phone" hidden>โทร / </span><span data-if="line" hidden>LINE / </span>กรอกฟอร์ม บอกวัน เวลา จุดรับ-ส่ง</p></li>
+      <li class="reveal"><span>2</span><h3>รับใบเสนอราคา</h3><p>ได้ราคาชัดเจนพร้อมรายละเอียดรถ ภายใน 15 นาที</p></li>
+      <li class="reveal"><span>3</span><h3>ยืนยันการจอง</h3><p>ตกลงและยืนยัน เราจัดรถและคนขับให้ทันที</p></li>
+      <li class="reveal"><span>4</span><h3>เดินทางสบาย</h3><p>รถมารับตรงเวลา ถึงที่หมายอย่างปลอดภัย</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">รถของเรา</span>
+      <h2>รถใหม่ สะอาด พร้อมออกเดินทาง</h2>
+    </div>
+    <div class="gallery">
+      <figure class="reveal g-big"><img src="500.jpg" alt="รถตู้ของส่งไวบนถนน" loading="lazy"><figcaption>รถตู้ VIP</figcaption></figure>
+      <figure class="reveal"><img src="100.jpg" alt="รถบัส" loading="lazy"><figcaption>รถบัสท่องเที่ยว</figcaption></figure>
+      <figure class="reveal"><img src="400.jpg" alt="รถบรรทุก" loading="lazy"><figcaption>รถขนส่งสินค้า</figcaption></figure>
+      <figure class="reveal"><img src="200.jpg" alt="รถรับส่งสนามบิน" loading="lazy"><figcaption>รับ-ส่งสนามบิน</figcaption></figure>
+      <figure class="reveal"><img src="300.jpg" alt="รถตู้เหมา" loading="lazy"><figcaption>รถตู้เหมา</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="head reveal">
+      <span class="eyebrow">คำถามที่พบบ่อย</span>
+      <h2>มีข้อสงสัย? เรามีคำตอบ</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>จองล่วงหน้ากี่วัน?</summary><p>แนะนำจองล่วงหน้าอย่างน้อย 1-3 วัน ช่วงเทศกาลควรจองล่วงหน้า 1-2 สัปดาห์<span data-if="phone" hidden> แต่หากเป็นงานด่วนสามารถโทรสอบถามได้ตลอด 24 ชั่วโมง</span></p></details>
+      <details class="reveal"><summary>คิดราคาอย่างไร?</summary><p>คิดตามระยะทาง ประเภทรถ และระยะเวลาใช้งาน แจ้งราคาชัดเจนก่อนออกเดินทาง ไม่มีค่าใช้จ่ายแอบแฝง</p></details>
+      <!-- TODO: ใส่ประเภทประกันที่มีจริง เช่น "ประกันภัยชั้น 1 และประกันผู้โดยสาร" -->
+      <details class="reveal"><summary>รถมีประกันหรือไม่?</summary><p>รถทุกคันมี พ.ร.บ. และประกันภัยรถยนต์ สอบถามรายละเอียดความคุ้มครองกับทีมงานได้ก่อนจอง</p></details>
+      <details class="reveal"><summary>รับขนส่งพัสดุไปต่างจังหวัดไหม?</summary><p>รับครับ ครอบคลุมทั่วประเทศ <span data-if="line" hidden>ติดตามสถานะพัสดุได้ทาง LINE <a class="faq__link" href="#" data-line data-line-text></a> แจ้งชื่อผู้ส่งหรือเบอร์โทร ทีมงานจะแจ้งสถานะให้ทันที</span><span data-if-not="line">ทีมงานจะแจ้งสถานะพัสดุให้ทราบทางเบอร์โทรที่ให้ไว้</span></p></details>
+      <details class="reveal"><summary>ชำระเงินได้ช่องทางไหนบ้าง?</summary><p>รับโอนเงินผ่านบัญชีธนาคาร พร้อมเพย์ และเงินสด สามารถออกใบเสร็จ/ใบกำกับภาษีให้องค์กรได้ จ่ายผ่าน QR พร้อมเพย์ได้ที่ <a class="faq__link" href="pay.html">หน้าชำระเงิน</a></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + CONTACT -->
+<section class="contact" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__info reveal">
+      <span class="eyebrow eyebrow--light">ติดต่อ / จองบริการ</span>
+      <h2>พร้อมออกเดินทางกับเราหรือยัง?</h2>
+      <p>กรอกแบบฟอร์ม<span data-if="phone" hidden>หรือโทรหาเรา</span>ได้เลย ทีมงานพร้อมดูแลตลอด 24 ชั่วโมง</p>
+      <ul class="info">
+        <!-- ข้อมูลติดต่อแก้ที่ SITE ตอนต้นไฟล์ main.js ที่เดียว -->
+        <li data-if="phone" hidden>📞 <a href="#" data-phone data-phone-text></a></li>
+        <li data-if="line" hidden>💬 LINE: <a href="#" data-line data-line-text></a></li>
+        <li data-if="email" hidden>✉️ <a href="#" data-email></a></li>
+        <li data-if="address" hidden>📍 <span data-address></span></li>
+        <li>🕒 เปิดให้บริการ 24 ชั่วโมง ทุกวัน</li>
+      </ul>
+    </div>
+    <form class="card booking reveal" id="bookForm" novalidate>
+      <h3>แบบฟอร์มจองบริการ</h3>
+      <div class="row">
+        <label>ชื่อ-นามสกุล<input type="text" name="name" required><span class="err"></span></label>
+        <label>เบอร์โทร<input type="tel" name="phone" required inputmode="numeric"><span class="err"></span></label>
+      </div>
+      <div class="row">
+        <label>บริการ
+          <select name="service" required>
+            <option value="">-- เลือก --</option>
+            <option>รถตู้ / เหมารถรับ-ส่ง</option><option>รถบัสท่องเที่ยว</option><option>ขนส่งพัสดุ / สินค้า</option><option>รับ-ส่งสนามบิน</option>
+          </select><span class="err"></span>
+        </label>
+        <label>วันที่เดินทาง<input type="date" name="date" required><span class="err"></span></label>
+      </div>
+      <div class="row">
+        <label>จุดรับ<input type="text" name="from" required><span class="err"></span></label>
+        <label>จุดหมาย<input type="text" name="to" required><span class="err"></span></label>
+      </div>
+      <div class="row row--3">
+        <label>เวลารับ<input type="time" name="time"></label>
+        <label>จำนวนผู้โดยสาร<input type="number" name="pax" min="1" max="60" inputmode="numeric" placeholder="เช่น 8"></label>
+        <label>เที่ยว
+          <select name="trip">
+            <option>เที่ยวเดียว</option>
+            <option>ไป-กลับ</option>
+          </select>
+        </label>
+      </div>
+      <label>รายละเอียดเพิ่มเติม<textarea name="note" rows="3" placeholder="ขนาด/น้ำหนักสินค้า เที่ยวบิน จุดแวะ ฯลฯ"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>เว็บไซต์<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required> ยินยอมให้ใช้ข้อมูลที่กรอกเพื่อติดต่อกลับและจัดบริการนี้เท่านั้น<span class="err"></span></label>
+      <button class="btn btn--accent btn--block" type="submit">ส่งคำขอจอง</button>
+      <p class="form-ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#home" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p><a href="pay.html">ชำระเงิน</a> · © <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
+</div>
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

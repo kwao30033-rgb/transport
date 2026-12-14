@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โปรไฟล์ของฉัน | ส่งไวบริการเดินทาง</title>
+  <meta name="description" content="ข้อมูลส่วนตัวและประวัติคำขอจองของลูกค้าส่งไวบริการเดินทาง">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2a63">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav nav--solid" id="nav">
+  <div class="container nav__inner">
+    <a href="./" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="./#why">ทำไมต้องเรา</a>
+      <a href="./#services">บริการ</a>
+      <a href="./#steps">ขั้นตอน</a>
+      <a href="./#gallery">รถของเรา</a>
+      <a href="./#faq">คำถาม</a>
+      <a href="pay.html" >ชำระเงิน</a>
+      <a href="./#contact" class="menu__cta-m">ติดต่อเรา</a>
+      <a href="account.html" class="menu__account" data-account-link>เข้าสู่ระบบ</a>
+    </nav>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="section profile" id="profile">
+  <div class="container container--narrow">
+    <p id="profileLoading" class="muted" role="status">กำลังโหลดข้อมูล...</p>
+    <div id="profileBody" hidden>
+      <div class="profile__head">
+        <div><span class="eyebrow">บัญชีของฉัน</span><h1 id="hello">สวัสดี</h1></div>
+        <button type="button" class="btn btn--ghost-dark" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+
+      <div class="card profile__card">
+        <h2>ข้อมูลส่วนตัว</h2>
+        <form id="profileForm" novalidate>
+          <div class="row">
+            <label>ชื่อ-นามสกุล<input type="text" name="name" required maxlength="100" autocomplete="name"><span class="err"></span></label>
+            <label>เบอร์โทร <span class="muted">(เปลี่ยนไม่ได้)</span><input type="tel" name="phone" readonly></label>
+          </div>
+          <label>อีเมล<input type="email" name="email" maxlength="100" autocomplete="email"><span class="err"></span></label>
+          <label>จุดรับประจำ / ที่อยู่ <span class="muted">(ใส่ในช่อง "จุดรับ" ของฟอร์มจองให้อัตโนมัติ)</span><textarea name="address" rows="2" maxlength="300"></textarea></label>
+          <button class="btn btn--accent" type="submit">บันทึกข้อมูล</button>
+          <p class="form-ok" role="status" hidden></p>
+        </form>
+      </div>
+
+      <div class="card profile__card">
+        <h2>ประวัติคำขอจอง</h2>
+        <p id="bkLoading" class="muted" role="status">กำลังโหลด...</p>
+        <p id="bkEmpty" class="muted" hidden>ยังไม่มีคำขอจอง <a class="faq__link" href="./#contact">จองบริการเลย</a><br>(แสดงเฉพาะคำขอที่ส่งตอนล็อคอินอยู่)</p>
+        <p id="bkError" class="form-ok form-ok--warn" hidden></p>
+        <ul id="bkList" class="bk"></ul>
+      </div>
+
+      <div class="card profile__card">
+        <h2>เปลี่ยนรหัสผ่าน</h2>
+        <form id="pwForm" novalidate>
+          <label>รหัสผ่านปัจจุบัน<input type="password" name="password" required autocomplete="current-password"><span class="err"></span></label>
+          <div class="row">
+            <label>รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)<input type="password" name="newPassword" required minlength="8" autocomplete="new-password"><span class="err"></span></label>
+            <label>ยืนยันรหัสผ่านใหม่<input type="password" name="newPassword2" required autocomplete="new-password"><span class="err"></span></label>
+          </div>
+          <button class="btn btn--accent" type="submit">เปลี่ยนรหัสผ่าน</button>
+          <p class="form-ok" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="./" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
+</div>
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

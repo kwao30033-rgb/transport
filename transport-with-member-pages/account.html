@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เข้าสู่ระบบ / สมัครสมาชิก | ส่งไวบริการเดินทาง</title>
+  <meta name="description" content="เข้าสู่ระบบหรือสมัครสมาชิกส่งไวบริการเดินทาง เพื่อดูประวัติคำขอจองและกรอกข้อมูลอัตโนมัติ">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2a63">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="./" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="./#why">ทำไมต้องเรา</a>
+      <a href="./#services">บริการ</a>
+      <a href="./#steps">ขั้นตอน</a>
+      <a href="./#gallery">รถของเรา</a>
+      <a href="./#faq">คำถาม</a>
+      <a href="pay.html" >ชำระเงิน</a>
+      <a href="./#contact" class="menu__cta-m">ติดต่อเรา</a>
+      <a href="account.html" class="menu__account" data-account-link>เข้าสู่ระบบ</a>
+    </nav>
+    <a href="#" class="btn btn--accent nav__call" data-phone data-if="phone" hidden>📞 โทร <span data-phone-text></span></a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="contact pay" id="account">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <span class="eyebrow eyebrow--light">บัญชีลูกค้า</span>
+      <h1>เข้าสู่ระบบ / สมัครสมาชิก</h1>
+      <p>สมัครสมาชิกฟรี ใช้เบอร์โทรเป็นชื่อผู้ใช้</p>
+      <ul class="info">
+        <li>✅ กรอกชื่อและเบอร์ในฟอร์มจองให้อัตโนมัติ</li>
+        <li>✅ ดูประวัติและสถานะคำขอจองของคุณ</li>
+        <li>✅ ไม่ต้องสมัครก็จองได้ตามปกติ</li>
+      </ul>
+    </div>
+    <div class="card booking">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tabs__btn is-active" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginForm">เข้าสู่ระบบ</button>
+        <button type="button" class="tabs__btn" role="tab" id="tabReg" aria-selected="false" aria-controls="regForm">สมัครสมาชิก</button>
+      </div>
+
+      <form id="loginForm" novalidate role="tabpanel" aria-labelledby="tabLogin">
+        <label>เบอร์โทร<input type="tel" name="phone" required inputmode="numeric" autocomplete="username" placeholder="08x-xxx-xxxx"><span class="err"></span></label>
+        <label>รหัสผ่าน<input type="password" name="password" required autocomplete="current-password"><span class="err"></span></label>
+        <button class="btn btn--accent btn--block" type="submit">เข้าสู่ระบบ</button>
+        <p class="form-ok" role="alert" hidden></p>
+        <p class="muted auth__hint">ลืมรหัสผ่าน? <span data-if="line" hidden>ทัก LINE <a class="faq__link" href="#" data-line data-line-text></a> หรือ </span><span data-if="phone" hidden>โทร <a class="faq__link" href="#" data-phone data-phone-text></a> </span>ทีมงานจะช่วยรีเซ็ตให้</p>
+      </form>
+
+      <form id="regForm" novalidate role="tabpanel" aria-labelledby="tabReg" hidden>
+        <label>ชื่อ-นามสกุล<input type="text" name="name" required autocomplete="name" maxlength="100"><span class="err"></span></label>
+        <label>เบอร์โทร (ใช้เป็นชื่อผู้ใช้)<input type="tel" name="phone" required inputmode="numeric" autocomplete="username" placeholder="08x-xxx-xxxx"><span class="err"></span></label>
+        <label>อีเมล <span class="muted">(ไม่บังคับ)</span><input type="email" name="email" autocomplete="email" maxlength="100"><span class="err"></span></label>
+        <div class="row">
+          <label>รหัสผ่าน (อย่างน้อย 8 ตัว)<input type="password" name="password" required minlength="8" autocomplete="new-password"><span class="err"></span></label>
+          <label>ยืนยันรหัสผ่าน<input type="password" name="password2" required autocomplete="new-password"><span class="err"></span></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required> ยินยอมให้เก็บชื่อ เบอร์โทร และอีเมลเพื่อใช้งานบัญชีและติดต่อกลับเรื่องบริการเท่านั้น<span class="err"></span></label>
+        <button class="btn btn--accent btn--block" type="submit">สมัครสมาชิก</button>
+        <p class="form-ok" role="alert" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="./" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="float__btn float__btn--call" aria-label="โทรหาเรา" data-phone data-if="phone" hidden>📞</a>
+  <a href="#" class="float__btn float__btn--line" aria-label="แชท LINE" data-line data-if="line" hidden>💬</a>
+</div>
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
