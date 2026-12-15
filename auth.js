@@ -22,7 +22,8 @@
     auth: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง',
     network: 'เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
     unavailable: 'ขณะนี้ระบบสมาชิกยังไม่เปิดใช้งาน กรุณาติดต่อทีมงาน',
-    server: 'ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง'
+    server: 'ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง',
+    outdated: 'ระบบสมาชิกฝั่ง Google Sheet ยังไม่ได้อัปเดต (ทีมงาน: วาง Code.gs ใหม่แล้ว Deploy เวอร์ชันใหม่ ดู SETUP.md)'
   };
 
   function clear() { set(TOKEN_KEY, null); set(USER_KEY, null); }
@@ -41,7 +42,12 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.error === 'auth') clear();
-        return j || { ok: false, error: 'server' };
+        if (!j) return { ok: false, error: 'server' };
+        // สคริปต์เวอร์ชันเก่าไม่รู้จัก action: ตอบ 'missing fields' หรือ ok โดยไม่มี token
+        if (j.error === 'missing fields' || ((action === 'register' || action === 'login') && j.ok && !j.token)) {
+          return { ok: false, error: 'outdated' };
+        }
+        return j;
       })
       .catch(function () { return { ok: false, error: 'network' }; });
   }
