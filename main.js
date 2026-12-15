@@ -96,6 +96,7 @@
      FORM_ENDPOINT: ใส่ URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ดูวิธีใน google-apps-script/SETUP.md
      ถ้ายังว่าง ฟอร์มจะไม่แกล้งบอกว่าส่งสำเร็จ แต่จะแนะนำให้โทร/LINE แทน */
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQkCzMhpdT3IH3fdWtAWiy1ecFDLoIUVrImiyMIcj5T9mx6dEcrVtJ6kQRikevPfMCoA/exec';
+  window.SONGWAI_ENDPOINT = FORM_ENDPOINT; // ให้ auth.js ใช้ endpoint เดียวกัน
 
   function setFieldError(f, msg) {
     var label = f.closest('label'), err = label && $('.err', label);
@@ -152,10 +153,20 @@
       // ส่งแบบ urlencoded เพราะ Google Apps Script อ่าน multipart (FormData ตรงๆ) ไม่ได้
       var data = new URLSearchParams(new FormData(form));
       data.append('form', form.id);
+      var auth = window.SongwaiAuth;
+      var ref = auth ? auth.newRef() : '';
+      data.append('ref', ref);
+      if (auth && auth.token()) data.append('token', auth.token());
+      var summary = { ref: ref, form: form.id, sentAt: new Date().toISOString(), member: !!(auth && auth.token()) };
+      Array.prototype.forEach.call(form.elements, function (f) {
+        if (f.name && f.name !== 'website' && f.name !== 'consent' && f.type !== 'submit') summary[f.name] = f.value.trim();
+      });
       fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' })
         .then(function () {
+          // หน้าสรุปอ่านจาก sessionStorage (ไม่ใส่ข้อมูลลูกค้าไว้ใน URL)
+          try { sessionStorage.setItem('songwai.order', JSON.stringify(summary)); } catch (e) {}
           form.reset();
-          showMsg(form, '✅ ส่งคำขอเรียบร้อย ทีมงานจะติดต่อกลับโดยเร็วที่สุด');
+          location.href = 'order.html';
         })
         .catch(function () {
           showMsg(form, 'ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่' + (contactAlt ? ' หรือ' + contactAlt : ''), 'warn');
