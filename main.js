@@ -95,7 +95,7 @@
   /* forms
      FORM_ENDPOINT: ใส่ URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ดูวิธีใน google-apps-script/SETUP.md
      ถ้ายังว่าง ฟอร์มจะไม่แกล้งบอกว่าส่งสำเร็จ แต่จะแนะนำให้โทร/LINE แทน */
-  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQkCzMhpdT3IH3fdWtAWiy1ecFDLoIUVrImiyMIcj5T9mx6dEcrVtJ6kQRikevPfMCoA/exec';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwVC476DFx2VaCtY45d0t4YpBgdP3Zf5OL9-d8aipuwSR4CoaeDSqD3tMiQoLCJLfdJ/exec';
   window.SONGWAI_ENDPOINT = FORM_ENDPOINT; // ให้ auth.js ใช้ endpoint เดียวกัน
 
   function setFieldError(f, msg) {
