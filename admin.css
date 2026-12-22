@@ -1,0 +1,52 @@
+/* หน้าแอดมิน (admin.html) ใช้ร่วมกับ style.css */
+.admin{padding:108px 0 80px;background:var(--bg-alt);min-height:calc(100vh - 80px)}
+.admin h1{font-size:clamp(1.5rem,3vw,2rem)}
+.admin__login{max-width:420px;margin:24px auto;padding:28px}
+.admin__login h1{font-size:1.4rem;margin-bottom:16px}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:24px;padding:18px 0}
+.stats div{padding:2px 22px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.stats div+div{border-left:1px solid var(--line)}
+.stats dt{color:var(--muted);font-size:.85rem;line-height:1.4}
+.stats dd{font:600 1.5rem/1.4 var(--font-h);color:var(--navy);font-variant-numeric:tabular-nums}
+
+.admin__tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:7px 14px;font:500 .9rem var(--font);cursor:pointer}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip b{font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}
+.admin__search{display:flex;gap:8px;flex:1 1 300px;max-width:440px}
+.admin__search input{margin:0;min-width:0}
+.admin__search .btn{padding:8px 18px;flex:none}
+.admin .btn:focus-visible,.chip:focus-visible{outline:3px solid rgba(29,78,216,.45);outline-offset:2px}
+
+.jobs{display:grid;gap:14px;margin-top:10px}
+.jobs[aria-busy="true"]{opacity:.55}
+.job{display:grid;grid-template-columns:minmax(0,1fr) 320px;box-shadow:none}
+.job__info{padding:20px 22px}
+.job__edit{padding:20px 22px;border-left:1px solid var(--line)}
+.job__top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px}
+.job__top .muted{margin-left:auto;font-size:.85rem}
+.job h2{font-size:1.1rem;overflow-wrap:anywhere}
+.job__phone{color:var(--blue);font-weight:600}
+.job__phone:hover{text-decoration:underline}
+.job__soon{font-size:.8rem;font-weight:600;padding:2px 12px;border-radius:999px;background:#fde8e6;color:#b3261e}
+.job .sum{margin-top:10px;gap:4px 16px}
+.job__edit label{margin-bottom:10px}
+.job__edit textarea{resize:vertical}
+.job__edit .btn{padding:9px 18px}
+.job__edit .btn:disabled{cursor:default;background:#e6eaf1;color:var(--muted);box-shadow:none;opacity:1}
+.job__edit .form-ok{margin-top:10px;padding:8px 12px}
+.admin~.totop{display:none} /* ปุ่มลอยบังช่องแก้ไขบนมือถือ */
+.pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:14px}
+  .stats div+div{border-left:0}
+  .job{grid-template-columns:1fr}
+  .job__edit{border-left:0;border-top:1px solid var(--line)}
+  .admin__search{max-width:none}
+  .job .sum{grid-template-columns:max-content 1fr}
+  .job .sum dd{margin-bottom:0}
+}

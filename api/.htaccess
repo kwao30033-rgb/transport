@@ -1,0 +1,5 @@
+# กันไม่ให้เปิดไฟล์ตั้งค่าจากเบราว์เซอร์ได้ (Apache)
+<FilesMatch "^(config|config\.sample|db|admin)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

@@ -93,9 +93,13 @@
   });
 
   /* forms
-     FORM_ENDPOINT: ใส่ URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) ดูวิธีใน google-apps-script/SETUP.md
+     FORM_ENDPOINT: ที่อยู่ของ api/index.php (บันทึกลง MySQL) ดูวิธีติดตั้งใน database/SETUP.md
+     GitHub Pages รัน PHP ไม่ได้ เว็บที่เปิดจาก *.github.io จึงยังส่งเข้า Google Sheet เดิม (SHEET_ENDPOINT)
+     ถ้าวาง api ไว้คนละโดเมนกับหน้าเว็บ ให้ใส่ URL เต็ม เช่น 'https://api.example.com/api/index.php'
      ถ้ายังว่าง ฟอร์มจะไม่แกล้งบอกว่าส่งสำเร็จ แต่จะแนะนำให้โทร/LINE แทน */
-  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwVC476DFx2VaCtY45d0t4YpBgdP3Zf5OL9-d8aipuwSR4CoaeDSqD3tMiQoLCJLfdJ/exec';
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwVC476DFx2VaCtY45d0t4YpBgdP3Zf5OL9-d8aipuwSR4CoaeDSqD3tMiQoLCJLfdJ/exec';
+  var USE_SHEET = /\.github\.io$/i.test(location.hostname);
+  var FORM_ENDPOINT = USE_SHEET ? SHEET_ENDPOINT : 'api/index.php';
   window.SONGWAI_ENDPOINT = FORM_ENDPOINT; // ให้ auth.js ใช้ endpoint เดียวกัน
 
   function setFieldError(f, msg) {
@@ -150,7 +154,7 @@
       }
       var btn = $('button[type="submit"]', form), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'กำลังส่ง...';
-      // ส่งแบบ urlencoded เพราะ Google Apps Script อ่าน multipart (FormData ตรงๆ) ไม่ได้
+      // ส่งแบบ urlencoded (simple request ไม่ติด preflight แม้ api อยู่คนละโดเมน)
       var data = new URLSearchParams(new FormData(form));
       data.append('form', form.id);
       var auth = window.SongwaiAuth;
@@ -161,8 +165,13 @@
       Array.prototype.forEach.call(form.elements, function (f) {
         if (f.name && f.name !== 'website' && f.name !== 'consent' && f.type !== 'submit') summary[f.name] = f.value.trim();
       });
-      fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' })
-        .then(function () {
+      // Google Sheet เดิมส่งแบบ no-cors จึงอ่านผลไม่ได้ ส่วน MySQL อ่านผลได้ ถ้าบันทึกไม่สำเร็จจะไม่พาไปหน้าสรุป
+      var sent = USE_SHEET
+        ? fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' }).then(function () { return { ok: true }; })
+        : fetch(FORM_ENDPOINT, { method: 'POST', body: data }).then(function (r) { return r.json(); });
+      sent
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'server');
           // หน้าสรุปอ่านจาก sessionStorage (ไม่ใส่ข้อมูลลูกค้าไว้ใน URL)
           try { sessionStorage.setItem('songwai.order', JSON.stringify(summary)); } catch (e) {}
           form.reset();
