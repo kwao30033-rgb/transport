@@ -1,4 +1,5 @@
-/* ระบบสมาชิกฝั่งเว็บ: ล็อคอิน/สมัคร/โปรไฟล์ คุยกับ Google Apps Script (google-apps-script/Code.gs)
+/* ระบบสมาชิกฝั่งเว็บ: ล็อคอิน/สมัคร/โปรไฟล์ คุยกับ api/index.php (ฐานข้อมูล MySQL)
+   (บน GitHub Pages ใช้ Google Apps Script เดิม ดู FORM_ENDPOINT ใน main.js)
    token เก็บใน localStorage ของเบราว์เซอร์นี้เท่านั้น รหัสผ่านไม่ถูกเก็บไว้ที่ใด */
 (function () {
   'use strict';
@@ -19,6 +20,10 @@
     exists: 'เบอร์นี้สมัครสมาชิกไว้แล้ว กรุณาเข้าสู่ระบบ',
     weak_password: 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร',
     invalid: 'ข้อมูลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
+    forbidden: 'บัญชีนี้ไม่มีสิทธิ์แอดมิน',
+    not_found: 'ไม่พบรายการนี้ อาจถูกลบไปแล้ว',
+    invalid_status: 'สถานะไม่ถูกต้อง',
+    invalid_price: 'ราคาไม่ถูกต้อง ใส่ตัวเลข ทศนิยมไม่เกิน 2 ตำแหน่ง',
     auth: 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง',
     network: 'เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
     unavailable: 'ขณะนี้ระบบสมาชิกยังไม่เปิดใช้งาน กรุณาติดต่อทีมงาน',
@@ -28,7 +33,7 @@
   function clear() { set(TOKEN_KEY, null); set(USER_KEY, null); }
   function cachedUser() { try { return JSON.parse(get(USER_KEY) || 'null'); } catch (e) { return null; } }
 
-  // ส่งคำสั่งไป Apps Script แบบ urlencoded (เป็น simple request ไม่ติด preflight) แล้วอ่านผลลัพธ์ JSON
+  // ส่งคำสั่งไป api/index.php แบบ urlencoded (เป็น simple request ไม่ติด preflight) แล้วอ่านผลลัพธ์ JSON
   function api(action, fields) {
     var endpoint = window.SONGWAI_ENDPOINT;
     if (!endpoint) return Promise.resolve({ ok: false, error: 'unavailable' });
@@ -37,7 +42,7 @@
     var t = get(TOKEN_KEY);
     if (t) data.append('token', t);
     Object.keys(fields || {}).forEach(function (k) { data.append(k, fields[k]); });
-    return fetch(endpoint, { method: 'POST', body: data, credentials: 'omit' })
+    return fetch(endpoint, { method: 'POST', body: data })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.error === 'auth') clear();

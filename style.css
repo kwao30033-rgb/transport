@@ -234,6 +234,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .profile,.order{padding:120px 0 80px;background:var(--bg-alt);min-height:calc(100vh - 80px)}
 .profile__head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .profile__head h1,.order__h{font-size:clamp(1.5rem,3vw,2rem)}
+.profile__btns{display:flex;gap:10px;flex-wrap:wrap}
 .profile__card{padding:26px;margin-bottom:20px}
 .profile__card h2{font-size:1.2rem;margin-bottom:14px}
 .profile input[readonly]{background:var(--bg-alt);color:var(--muted)}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แอดมิน | ส่งไวบริการเดินทาง</title>
+  <meta name="description" content="หน้าจัดการคำขอจองสำหรับทีมงานส่งไวบริการเดินทาง">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2a63">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="nav nav--solid" id="nav">
+  <div class="container nav__inner">
+    <a href="./" class="logo">
+      <img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274">
+    </a>
+    <nav class="menu" id="menu" aria-label="เมนูแอดมิน">
+      <a href="admin.html" aria-current="page">คำขอจอง</a>
+      <a href="./">ดูหน้าเว็บ</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="admin">
+  <div class="container">
+    <p id="adminLoading" class="muted" role="status">กำลังโหลดข้อมูล...</p>
+
+    <section id="adminLogin" class="card admin__login" hidden>
+      <h1>เข้าสู่ระบบแอดมิน</h1>
+      <form id="adminLoginForm" novalidate>
+        <label>เบอร์โทร<input type="tel" name="phone" required inputmode="numeric" autocomplete="username" placeholder="08x-xxx-xxxx"><span class="err"></span></label>
+        <label>รหัสผ่าน<input type="password" name="password" required autocomplete="current-password"><span class="err"></span></label>
+        <button class="btn btn--accent btn--block" type="submit">เข้าสู่ระบบ</button>
+        <p class="form-ok" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="adminBody" hidden>
+      <div class="profile__head">
+        <h1>คำขอจอง</h1>
+        <div class="profile__btns">
+          <button type="button" class="btn btn--ghost-dark" id="refreshBtn">โหลดใหม่</button>
+          <button type="button" class="btn btn--ghost-dark" id="adminLogout">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <dl class="stats card" id="stats"></dl>
+
+      <div class="admin__tools">
+        <div class="chips" id="filters" role="group" aria-label="กรองตามสถานะ"></div>
+        <form id="searchForm" class="admin__search" role="search">
+          <input type="search" name="q" maxlength="100" aria-label="ค้นหาคำขอจอง" placeholder="ชื่อ เบอร์ เลขที่คำขอ หรือสถานที่">
+          <button class="btn btn--ghost-dark" type="submit">ค้นหา</button>
+        </form>
+      </div>
+
+      <p id="listInfo" class="muted" role="status"></p>
+      <div id="bookings" class="jobs"></div>
+      <div class="pager" id="pager" hidden>
+        <button type="button" class="btn btn--ghost-dark" id="prevPage">ก่อนหน้า</button>
+        <span id="pageInfo"></span>
+        <button type="button" class="btn btn--ghost-dark" id="nextPage">ถัดไป</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="./" class="logo logo--footer"><img src="logo.png" alt="ส่งไว บริการเดินทาง" width="600" height="274" loading="lazy"></a>
+    <p>© <span id="year">2026</span> ส่งไวบริการเดินทาง สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

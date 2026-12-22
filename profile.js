@@ -12,6 +12,7 @@
 
   function fillUser(u) {
     $('#hello').textContent = 'สวัสดี คุณ' + (u.name || '');
+    $('#adminLink').hidden = u.role !== 'admin'; // แค่ซ่อนปุ่ม สิทธิ์จริงตรวจที่ api/admin.php
     pf.elements.name.value = u.name || '';
     pf.elements.phone.value = u.phone || '';
     pf.elements.email.value = u.email || '';
